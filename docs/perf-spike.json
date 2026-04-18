@@ -1,0 +1,159 @@
+{
+    "metrics": {
+        "data_received": {
+            "count": 19561816,
+            "rate": 389447.28688316565
+        },
+        "http_req_duration": {
+            "med": 10.237227,
+            "max": 98.362973,
+            "p(90)": 12.144723,
+            "p(95)": 12.88422895,
+            "avg": 10.567009335633092,
+            "min": 7.947371,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        },
+        "http_req_connecting": {
+            "avg": 0.044285676542207796,
+            "min": 0,
+            "med": 0,
+            "max": 13.118077,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "iterations": {
+            "count": 2463,
+            "rate": 49.03474542410771
+        },
+        "vus_max": {
+            "value": 40,
+            "min": 40,
+            "max": 40
+        },
+        "iteration_duration": {
+            "p(95)": 513.9418701000001,
+            "avg": 511.4792107637029,
+            "min": 508.661138,
+            "med": 511.233154,
+            "max": 537.609743,
+            "p(90)": 513.198138
+        },
+        "http_reqs": {
+            "count": 2464,
+            "rate": 49.05465396873788
+        },
+        "http_req_receiving": {
+            "med": 0.164512,
+            "max": 7.714855,
+            "p(90)": 0.26422760000000034,
+            "p(95)": 0.33420399999999995,
+            "avg": 0.19987903287337677,
+            "min": 0.067905
+        },
+        "vus": {
+            "max": 40,
+            "value": 2,
+            "min": 1
+        },
+        "http_req_blocked": {
+            "max": 13.30439,
+            "p(90)": 0.010401,
+            "p(95)": 0.012201,
+            "avg": 0.05654283441558451,
+            "min": 0.0028,
+            "med": 0.0077
+        },
+        "checks": {
+            "passes": 2465,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_waiting": {
+            "avg": 10.327585327110372,
+            "min": 7.79826,
+            "med": 10.0136445,
+            "max": 97.821936,
+            "p(90)": 11.916134000000001,
+            "p(95)": 12.59134295
+        },
+        "data_sent": {
+            "count": 894269,
+            "rate": 17803.59429787713
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 12.88422895,
+            "avg": 10.567009335633092,
+            "min": 7.947371,
+            "med": 10.237227,
+            "max": 98.362973,
+            "p(90)": 12.144723
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_sending": {
+            "avg": 0.03954497564935067,
+            "min": 0.009401,
+            "med": 0.037553,
+            "max": 0.976067,
+            "p(90)": 0.059104,
+            "p(95)": 0.06767484999999998
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 2464,
+            "thresholds": {
+                "rate<0.1": false
+            },
+            "value": 0
+        }
+    },
+    "setup_data": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjgsImVtYWlsIjoidGVzdDFAZXhhbXBsZS5jb20iLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NzY1MTU3NjIsImV4cCI6MTc3NjUxOTM2Mn0.Upkg3_KTgIHJ8x97EhZwgzba_LnpbyqSklhpQTUfYHY"
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "setup": {
+                "name": "setup",
+                "path": "::setup",
+                "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+                "groups": {},
+                "checks": {
+                        "login status is 201 or 200": {
+                            "name": "login status is 201 or 200",
+                            "path": "::setup::login status is 201 or 200",
+                            "id": "56f0e90384de7a1d92d52480e3cafe63",
+                            "passes": 1,
+                            "fails": 0
+                        },
+                        "login returned access token": {
+                            "name": "login returned access token",
+                            "path": "::setup::login returned access token",
+                            "id": "e80fd5a398c18eff6ec578f554906a45",
+                            "passes": 1,
+                            "fails": 0
+                        }
+                    }
+            }
+        },
+        "checks": {
+            "reports list spike 200": {
+                "name": "reports list spike 200",
+                "path": "::reports list spike 200",
+                "id": "4dad2c6bb67b61644501a49ee961bccf",
+                "passes": 2463,
+                "fails": 0
+            }
+        }
+    }
+}
