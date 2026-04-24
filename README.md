@@ -60,7 +60,7 @@ All features are designed to support real-time awareness, operational coordinati
 
 The system integrates with external data providers:
 
-- Geolocation / Routing API (e.g., OpenStreetMap-based services)
+- Geolocation / Routing API
 - Weather API for environmental conditions
 
 It handles:
