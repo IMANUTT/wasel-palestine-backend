@@ -1,6 +1,14 @@
 # Wasel Palestine — Smart Mobility & Checkpoint Intelligence Platform
+![NestJS](https://img.shields.io/badge/NestJS-11-red?style=for-the-badge&logo=nestjs)
+![Node.js](https://img.shields.io/badge/Node.js-18%2B-green?style=for-the-badge&logo=node.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-backend-blue?style=for-the-badge&logo=typescript)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-blue?style=for-the-badge&logo=postgresql)
+![PostGIS](https://img.shields.io/badge/PostGIS-Geospatial-success?style=for-the-badge)
+![TypeORM](https://img.shields.io/badge/TypeORM-ORM-orange?style=for-the-badge)
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-Authentication-black?style=for-the-badge&logo=jsonwebtokens)
+![REST API](https://img.shields.io/badge/REST-API-6f42c1?style=for-the-badge)
 
-**Node.js • NestJS • PostgreSQL • PostGIS • Docker • JWT • TypeORM**
 
 Wasel Palestine is a backend-focused smart mobility and checkpoint intelligence platform designed to support Palestinians in navigating daily movement challenges.
 The system provides structured and up-to-date data about road conditions, checkpoints, traffic incidents, and environmental hazards through a scalable RESTful API architecture.
