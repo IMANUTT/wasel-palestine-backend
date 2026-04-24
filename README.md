@@ -1,98 +1,181 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Wasel Palestine — Smart Mobility & Checkpoint Intelligence Platform
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+**Node.js • NestJS • PostgreSQL • PostGIS • Docker • JWT • TypeORM**
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Wasel Palestine is a backend-focused smart mobility and checkpoint intelligence platform designed to support Palestinians in navigating daily movement challenges.
+The system provides structured and up-to-date data about road conditions, checkpoints, traffic incidents, and environmental hazards through a scalable RESTful API architecture.
 
-## Description
+## Table of Contents
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- [Project Scope](#project-scope)
+- [Technology Stack](#technology-stack)
+- [Project Overview](#project-overview)
+- [External API Integrations](#external-api-integrations)
+- [How to Run the Project](#how-to-run-the-project)
+- [Authentication System](#authentication-system)
+- [Database Design](#database-design)
+- [Challenges Faced During Development](#challenges-faced-during-development)
 
-## Project setup
+## Project Scope
+
+This project focuses exclusively on backend engineering, including:
+
+- RESTful API design
+- Data modeling and relational database design
+- External API integration
+- Authentication and security using JWT
+- System scalability and performance
+- Docker-based deployment
+
+## Technology Stack
+
+- **Backend Framework:** NestJS (Node.js)
+- **Database:** PostgreSQL + PostGIS (Geospatial support)
+- **ORM:** TypeORM + Raw SQL support
+- **Authentication:** JWT (Access and Refresh Tokens)
+- **Containerization:** Docker & Docker Compose
+
+## Project Overview
+
+Wasel Palestine Backend helps improve safe and informed mobility through:
+
+- Community-submitted road and checkpoint reports
+- Verified incident tracking and moderation
+- Checkpoint status monitoring and history
+- Route estimation with checkpoint-aware adjustments
+- Location-based alerts and notifications
+- Weather information by coordinates
+
+All features are designed to support real-time awareness, operational coordination, and decision-making in unstable or low-connectivity environments.
+
+## External API Integrations
+
+The system integrates with external data providers:
+
+- Geolocation / Routing API (e.g., OpenStreetMap-based services)
+- Weather API for environmental conditions
+
+It handles:
+
+- Authentication
+- Rate limiting
+- Timeouts
+- Caching strategies
+
+## How to Run the Project
+
+Follow these steps to run the Wasel Palestine Backend locally.
+
+### 1. Install Dependencies
 
 ```bash
-$ npm install
+npm install
 ```
 
-## Compile and run the project
+### 2. Add `docker-compose.yml`
+
+Create a `docker-compose.yml` file in the project root and add:
+
+```yaml
+version: '3.9'
+
+services:
+  db:
+    image: postgis/postgis:15-3.4
+    container_name: wasel-db
+    restart: always
+    environment:
+      POSTGRES_USER: tasneem_admin
+      POSTGRES_PASSWORD: tasneem1234
+      POSTGRES_DB: wasel_database
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+
+  app:
+    build: .
+    container_name: wasel-backend
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: tasneem_admin
+      DB_PASSWORD: tasneem1234
+      DB_NAME: wasel_database
+      JWT_SECRET: your_super_secret_key
+      ORS_API_KEY: your_openrouteservice_api_key
+      WEATHER_API_KEY: your_openweather_api_key
+      PORT: 3000
+
+volumes:
+  postgres_data:
+```
+
+### 3. Start the Server
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+docker compose up --build
 ```
 
-## Run tests
+### 4. Access the API
 
-```bash
-# unit tests
-$ npm run test
+Once the server is running, the API will be available at:
 
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+```text
+http://localhost:3000
 ```
 
-## Deployment
+Use Postman or a browser (GET requests only) to test the endpoints.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## Authentication System
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+- JWT-based authentication
+- Access Token (short-lived)
+- Refresh Token stored in database
+- Password hashing using bcrypt
+- Role-based access control ready
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+## Database Design
+
+The relational schema includes:
+
+- `users`
+- `reports`
+- `incidents`
+- `checkpoints`
+- `alerts`
+- `subscriptions`
+- `refresh_tokens`
+- `audit_logs`
+
+PostGIS is used for geospatial queries.
+
+## Challenges Faced During Development
+
+### Git Collaboration Conflict (Branching Issue)
+
+During team collaboration, a conflict occurred in the Git workflow:
+
+- Initially, work was pushed directly to the `main` branch instead of following a branching strategy.
+- Then, a separate branch was created and modifications were made, but the changes were not properly merged back.
+- Later, additional updates were introduced, which led to merge conflicts due to unsynchronized changes between branches.
+
+**Solution:**
+
+- A new repository structure was created to resolve the inconsistencies.
+- The workflow was reorganized using a proper branching strategy.
+- All updates were first pushed to feature branches.
+- After stabilizing the codebase, changes were merged into the `main` branch in a controlled manner.
+- The project was successfully finalized and uploaded.
+
+**Repository Link:**
+
+```text
+https://github.com/tasneemsous/Wasel-Palestine.git
 ```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
